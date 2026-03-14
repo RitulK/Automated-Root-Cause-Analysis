@@ -1,0 +1,124 @@
+2026-03-14 16:48:30,344 - INFO - 
+
+2026-03-14 16:48:30,344 - INFO - ╔==============================================================================╗
+2026-03-14 16:48:30,344 - INFO - ║                                                                              ║
+2026-03-14 16:48:30,344 - INFO - ║             AUTOMATED BATTERY FAILURE ROOT-CAUSE ANALYSIS SYSTEM             ║
+2026-03-14 16:48:30,344 - INFO - ║                                                                              ║
+2026-03-14 16:48:30,344 - INFO - ╚==============================================================================╝
+2026-03-14 16:48:30,344 - INFO - ================================================================================
+2026-03-14 16:48:30,344 - INFO - STEP 1: GENERATING SYNTHETIC DATASETS
+2026-03-14 16:48:30,344 - INFO - ================================================================================
+2026-03-14 16:48:30,344 - INFO - Generating battery metadata...
+2026-03-14 16:48:30,347 - INFO - ✓ Metadata saved: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/data/battery_metadata.csv (5 batteries)
+2026-03-14 16:48:30,347 - INFO - Generating telemetry data (this may take a moment)...
+2026-03-14 16:48:30,696 - INFO - ✓ Telemetry saved: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/data/telemetry_data.csv (17280 records)
+2026-03-14 16:48:30,696 - INFO - Generating error logs...
+2026-03-14 16:48:30,920 - INFO - ✓ Error logs saved: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/data/bms_error_logs.csv (716 errors)
+2026-03-14 16:48:30,920 - INFO - 
+================================================================================
+2026-03-14 16:48:30,920 - INFO - STEP 2: DATA PROCESSING AND PREPROCESSING
+2026-03-14 16:48:30,920 - INFO - ================================================================================
+2026-03-14 16:48:30,952 - INFO - ✓ Processed 17280 records
+2026-03-14 16:48:30,952 - INFO - ✓ Columns: 31
+2026-03-14 16:48:30,952 - INFO - 
+================================================================================
+2026-03-14 16:48:30,952 - INFO - STEP 3: ANOMALY DETECTION
+2026-03-14 16:48:30,952 - INFO - ================================================================================
+2026-03-14 16:48:33,102 - INFO - ✓ Detected 7911 anomalies
+2026-03-14 16:48:33,103 - INFO - Anomaly breakdown:
+2026-03-14 16:48:33,103 - INFO -   - overvoltage: 3473
+2026-03-14 16:48:33,103 - INFO -   - overtemp: 2667
+2026-03-14 16:48:33,103 - INFO -   - cell_imbalance: 1122
+2026-03-14 16:48:33,103 - INFO -   - voltage_deviation: 404
+2026-03-14 16:48:33,103 - INFO -   - overcurrent: 238
+2026-03-14 16:48:33,103 - INFO -   - current_deviation: 6
+2026-03-14 16:48:33,103 - INFO -   - temperature_rapid_change: 1
+2026-03-14 16:48:33,103 - INFO - 
+================================================================================
+2026-03-14 16:48:33,103 - INFO - STEP 4: EVENT SUMMARIZATION
+2026-03-14 16:48:33,103 - INFO - ================================================================================
+2026-03-14 16:48:33,222 - INFO - ✓ Created summaries for 5 batteries
+2026-03-14 16:48:33,222 - INFO - 
+  Battery: BAT_003
+2026-03-14 16:48:33,222 - INFO -   Severity: RED
+2026-03-14 16:48:33,222 - INFO -   Events: 4
+2026-03-14 16:48:33,222 - INFO -   Affected Cells: 12/8
+2026-03-14 16:48:33,222 - INFO - 
+  Battery: BAT_001
+2026-03-14 16:48:33,222 - INFO -   Severity: RED
+2026-03-14 16:48:33,222 - INFO -   Events: 4
+2026-03-14 16:48:33,222 - INFO -   Affected Cells: 12/8
+2026-03-14 16:48:33,222 - INFO - 
+  Battery: BAT_002
+2026-03-14 16:48:33,222 - INFO -   Severity: RED
+2026-03-14 16:48:33,222 - INFO -   Events: 4
+2026-03-14 16:48:33,222 - INFO -   Affected Cells: 12/16
+2026-03-14 16:48:33,222 - INFO - 
+  Battery: BAT_005
+2026-03-14 16:48:33,222 - INFO -   Severity: RED
+2026-03-14 16:48:33,222 - INFO -   Events: 4
+2026-03-14 16:48:33,222 - INFO -   Affected Cells: 12/16
+2026-03-14 16:48:33,222 - INFO - 
+  Battery: BAT_004
+2026-03-14 16:48:33,222 - INFO -   Severity: RED
+2026-03-14 16:48:33,222 - INFO -   Events: 4
+2026-03-14 16:48:33,222 - INFO -   Affected Cells: 12/10
+2026-03-14 16:48:33,222 - INFO - 
+================================================================================
+2026-03-14 16:48:33,222 - INFO - STEP 5: LLM ROOT CAUSE ANALYSIS
+2026-03-14 16:48:33,222 - INFO - ================================================================================
+2026-03-14 16:48:33,270 - INFO - LM Studio connection successful
+2026-03-14 16:48:33,271 - INFO - 
+Analyzing battery BAT_003...
+2026-03-14 16:48:33,271 - INFO - Sending request to LM Studio: http://127.0.0.1:1234/v1/chat/completions
+2026-03-14 16:48:50,310 - INFO - ✓ Analysis received for BAT_003
+2026-03-14 16:48:50,311 - INFO - 
+Analyzing battery BAT_001...
+2026-03-14 16:48:50,311 - INFO - Sending request to LM Studio: http://127.0.0.1:1234/v1/chat/completions
+2026-03-14 16:49:04,037 - INFO - ✓ Analysis received for BAT_001
+2026-03-14 16:49:04,038 - INFO - 
+Analyzing battery BAT_002...
+2026-03-14 16:49:04,038 - INFO - Sending request to LM Studio: http://127.0.0.1:1234/v1/chat/completions
+2026-03-14 16:49:19,370 - INFO - ✓ Analysis received for BAT_002
+2026-03-14 16:49:19,372 - INFO - 
+Analyzing battery BAT_005...
+2026-03-14 16:49:19,372 - INFO - Sending request to LM Studio: http://127.0.0.1:1234/v1/chat/completions
+2026-03-14 16:49:32,372 - INFO - ✓ Analysis received for BAT_005
+2026-03-14 16:49:32,372 - INFO - 
+Analyzing battery BAT_004...
+2026-03-14 16:49:32,372 - INFO - Sending request to LM Studio: http://127.0.0.1:1234/v1/chat/completions
+2026-03-14 16:49:52,117 - INFO - ✓ Analysis received for BAT_004
+2026-03-14 16:49:52,119 - INFO - 
+================================================================================
+2026-03-14 16:49:52,119 - INFO - STEP 6: REPORT GENERATION
+2026-03-14 16:49:52,119 - INFO - ================================================================================
+2026-03-14 16:49:52,119 - INFO - 
+Generating report for BAT_003...
+2026-03-14 16:49:53,628 - INFO - ✓ Report saved: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/reports/root_cause_report_BAT_003_20260314_164953.pdf
+2026-03-14 16:49:53,628 - INFO - 
+Generating report for BAT_001...
+2026-03-14 16:49:54,334 - INFO - ✓ Report saved: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/reports/root_cause_report_BAT_001_20260314_164954.pdf
+2026-03-14 16:49:54,334 - INFO - 
+Generating report for BAT_002...
+2026-03-14 16:49:55,032 - INFO - ✓ Report saved: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/reports/root_cause_report_BAT_002_20260314_164954.pdf
+2026-03-14 16:49:55,032 - INFO - 
+Generating report for BAT_005...
+2026-03-14 16:49:55,709 - INFO - ✓ Report saved: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/reports/root_cause_report_BAT_005_20260314_164955.pdf
+2026-03-14 16:49:55,709 - INFO - 
+Generating report for BAT_004...
+2026-03-14 16:49:56,403 - INFO - ✓ Report saved: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/reports/root_cause_report_BAT_004_20260314_164956.pdf
+2026-03-14 16:49:56,403 - INFO - 
+================================================================================
+2026-03-14 16:49:56,403 - INFO - SAVING ANALYSIS SUMMARY
+2026-03-14 16:49:56,403 - INFO - ================================================================================
+2026-03-14 16:49:56,406 - INFO - ✓ Analysis summary saved: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/reports/analysis_summary_20260314_164956.json
+2026-03-14 16:49:56,407 - INFO - 
+================================================================================
+2026-03-14 16:49:56,407 - INFO - EXECUTION COMPLETED
+2026-03-14 16:49:56,407 - INFO - ================================================================================
+2026-03-14 16:49:56,407 - INFO - Total execution time: 86.06 seconds
+2026-03-14 16:49:56,407 - INFO - Datasets generated: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/data/telemetry_data.csv, /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/data/battery_metadata.csv, /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/data/bms_error_logs.csv
+2026-03-14 16:49:56,407 - INFO - Reports generated: 5
+2026-03-14 16:49:56,407 - INFO - Output directory: /Users/mac/Downloads/Projects/Automated-Root-Cause-Analysis/reports
+2026-03-14 16:49:56,407 - INFO - 
+✓ System completed successfully!
